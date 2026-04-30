@@ -1,67 +1,35 @@
 # Contributing Guidelines
 
-Thank you for your interest in contributing to AI-DLC. Whether it's a bug report, new rule, correction, or documentation improvement, we value feedback and contributions from the community.
+Thank you for your interest in contributing to AI-DLC Lite!
 
-Please read through this document before submitting any issues or pull requests.
+## Getting Started
 
-## Tenets
+1. Fork the repository and clone your fork locally.
+2. Install prerequisites listed in [README.md](README.md#prerequisites).
+3. Copy the AI-DLC Lite rules into a test project following the platform-specific setup instructions in the README.
+4. Open an issue before starting significant work so we can align on approach.
 
-Before contributing, familiarize yourself with our [tenets](README.md#tenets).
+## Running Tests
 
-## Contributing Rules
+This project contains AI agent rules rather than executable code, so testing is manual:
 
-AI-DLC rules live in `aidlc-rules/aws-aidlc-rule-details/`. When contributing:
+1. Apply your changes to a supported platform (e.g., Amazon Q Developer, Kiro, Claude Code).
+2. Run at least one end-to-end workflow using `"Using AI-DLC, ..."` to trigger the workflow.
+3. Verify the expected behavior at each phase (Inception, Construction).
+4. Document what you tested and on which platform in your pull request.
 
-- **Be reproducible**: Changes should be consistently reproducible either via test case or a series of step
-- **Single source of truth**: Don't duplicate content. If guidance applies to multiple stages, put it in `common/` and reference it.
-- **Keep it agnostic**: The core methodology shouldn't assume specific IDEs, agents, or models. Tool-specific files are generated from the source.
+## Opening a Pull Request
 
-### Rule Structure
+1. Work from the latest `main` branch: `git checkout main && git pull`.
+2. Create a focused branch: `git checkout -b feat/my-change`.
+3. Commit using [conventional commits](https://www.conventionalcommits.org/) (e.g., `feat:`, `fix:`, `docs:`).
+4. Push and open a PR against `main`, describing what changed and how you tested it.
+5. Respond to review feedback promptly.
 
-Rules are organized by phase:
-- `common/` - Shared guidance across all phases
-- `inception/` - Planning and architecture rules
-- `construction/` - Design and implementation rules
-- `operations/` - Deployment and monitoring rules
+## Security Issues
 
-### Testing Changes
+Report potential security vulnerabilities via the [AWS vulnerability reporting page](http://aws.amazon.com/security/vulnerability-reporting/) — do not open a public GitHub issue.
 
-Test your rule changes with at least one supported platform (Amazon Q Developer, Kiro, or other tools) before submitting. Describe what you tested in your PR.
+## License
 
-## Reporting Bugs/Feature Requests
-
-Use GitHub issues to report bugs or suggest features. Before filing, check existing issues to avoid duplicates.
-
-Include:
-- Which rule or stage is affected
-- Expected vs actual behavior
-- The platform/model you tested with
-
-## Contributing via Pull Requests
-
-Before sending a pull request:
-
-1. Work against the latest `main` branch
-2. Check existing open and recently merged PRs
-3. Open an issue first for significant changes
-
-To submit:
-
-1. Fork the repository
-2. Make your changes (keep them focused)
-3. Use clear commit messages following [conventional commits](https://www.conventionalcommits.org/) (e.g., `feat:`, `fix:`, `docs:`)
-4. Submit the PR and respond to feedback
-
-## Code of Conduct
-
-This project has adopted the [Amazon Open Source Code of Conduct](https://aws.github.io/code-of-conduct).
-
-For more information see the [Code of Conduct FAQ](https://aws.github.io/code-of-conduct-faq) or contact opensource-codeofconduct@amazon.com with any additional questions or comments.
-
-## Security Issue Notifications
-
-If you discover a potential security issue, notify AWS/Amazon Security via the [vulnerability reporting page](http://aws.amazon.com/security/vulnerability-reporting/). Please do not create a public GitHub issue.
-
-## Licensing
-
-See the [LICENSE](LICENSE) file for our project's licensing. We will ask you to confirm the licensing of your contribution.
+See [LICENSE](LICENSE). By contributing you confirm that your contribution may be used under the same license.
